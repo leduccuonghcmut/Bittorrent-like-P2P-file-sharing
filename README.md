@@ -1,17 +1,56 @@
 # BitTorrent-Like P2P File Sharing System
 
-## Overview
+A peer-to-peer (P2P) file sharing application inspired by BitTorrent, developed using Python and TCP socket programming.
 
-A BitTorrent-inspired peer-to-peer file sharing application built with python sockets and multithreading.
+The project explores peer discovery, direct peer-to-peer communication, concurrent connections, and chunk-based file transfer.
 
-### Features
+## Current Implementation
 
-- Tracker-based peer discovery
-- Peer-to-peer file transfer
-- Multi-threaded upload/download
-- Chunk-based file distribution
-- TCP socket communication
+The current version provides the following functionalities:
+
+- **Tracker Server:** Maintains peer registration and shared-file information.
+- **Peer Discovery:** Allows peers to register with the Tracker and discover available peers.
+- **File Sharing:** Supports direct file transfers between peers over TCP.
+- **Chunk-Based Transfer:** Transfers files in smaller chunks.
+- **Multithreading:** Handles concurrent network operations.
+- **GUI:** Provides interfaces for peer and tracker interactions.
 
 ## Architecture
 
-<img width="699" height="340" alt="image" src="https://github.com/user-attachments/assets/bd570c71-1c34-444f-a6ce-12d2cfad1ba8" />
+The system follows a Tracker-based P2P architecture:
+
+```text
+             Tracker Server
+                   |
+          Peer Registration
+          & Peer Discovery
+                   |
+        +----------+----------+
+        |          |          |
+      Peer 1     Peer 2     Peer 3
+        |          |          |
+        +---- Direct TCP -----+
+             File Transfer
+```
+
+## Future Improvements
+
+The project is currently undergoing architectural and technical improvements.
+
+- [ ] **Python Refactoring:** Consolidate Peer Clients and separate GUI from backend logic.
+- [ ] **Network Protocol:** Implement reliable TCP message framing and a language-independent protocol.
+- [ ] **Modern C++ Engine:** Develop a C++ networking and file transfer core.
+- [ ] **Cross-Language Integration:** Integrate Python and C++ through IPC.
+- [ ] **File Integrity:** Implement SHA-256 verification.
+- [ ] **Parallel Download:** Support concurrent chunk downloading.
+- [ ] **Reliability:** Improve error handling, timeout, and reconnection mechanisms.
+- [ ] **Testing:** Add unit tests and integration tests.
+- [ ] **Performance:** Benchmark and optimize file transfer performance.
+
+## Project Direction
+
+The long-term goal is to evolve this project into a modular, multi-language P2P file sharing system using **Python and Modern C++**, with an emphasis on networking, concurrency, software architecture, and system reliability.
+
+---
+
+*This project is continuously evolving. New features and architectural improvements will be documented here as development progresses.*
